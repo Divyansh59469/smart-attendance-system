@@ -7,3 +7,5 @@ dist/
 .vscode/
 run-local.bat
 target/
+node_modules/
+dist/
