@@ -16,12 +16,15 @@ export function useLoad(path) {
   return [data, error, load]
 }
 
+const STATUSES = ['PENDING', 'APPROVED', 'REJECTED']
+const cell = (c) => STATUSES.includes(c) ? <span className={`badge ${c}`}>{c[0] + c.slice(1).toLowerCase()}</span> : c
+
 export function Table({ head, rows }) {
-  if (!rows.length) return <p>Nothing to show yet.</p>
+  if (!rows.length) return <p className="empty">Nothing to show yet.</p>
   return (
     <div className="wrap"><table>
       <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
-      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{cell(c)}</td>)}</tr>)}</tbody>
     </table></div>
   )
 }
@@ -40,14 +43,16 @@ export function Form({ fields, button, onSubmit }) {
   return (
     <form onSubmit={submit}>
       <div className="row">
-        {fields.map(({ name, label, options, ...rest }) => options ? (
-          <select key={name} name={name} required aria-label={label}>
-            <option value="">{label}</option>
-            {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-          </select>
-        ) : (
-          <input key={name} name={name} placeholder={label} aria-label={label} required {...rest} />
-        ))}
+        {fields.map(({ name, label, options, ...rest }) => {
+          if (options) return (
+            <select key={name} name={name} required aria-label={label}>
+              <option value="">{label}</option>
+              {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+            </select>
+          )
+          const input = <input key={name} name={name} placeholder={label} aria-label={label} required {...rest} />
+          return rest.type === 'date' ? <label key={name} className="field">{label}{input}</label> : input
+        })}
         <button>{button}</button>
       </div>
       {error && <p className="error">{error}</p>}
