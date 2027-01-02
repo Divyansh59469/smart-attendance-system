@@ -35,6 +35,7 @@ export function Profile({ role }) {
 
 export const Footer = () => (
   <footer>
+    <div className="foot-inner">
     <div className="foot-grid">
       <div>
         <strong>Smart Attendance</strong>
@@ -53,6 +54,7 @@ export const Footer = () => (
     <div className="foot-end">
       <span>© {new Date().getFullYear()} Divyansh Kumar Divya</span>
       <span>Fingerprint scanning is simulated. No biometric data is read.</span>
+    </div>
     </div>
   </footer>
 )

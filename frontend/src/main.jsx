@@ -55,7 +55,10 @@ function App() {
         {tabs.map((t) => <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}><Icon name={t} />{t}</button>)}
         <button className="out" onClick={() => { sessionStorage.clear(); location.reload() }}>Log out</button>
       </nav>
-      <main key={tab}><Page role={role} go={setTab} /><Footer /></main>
+      <div className="page">
+        <main key={tab}><Page role={role} go={setTab} /></main>
+        <Footer />
+      </div>
     </div>
   )
 }
