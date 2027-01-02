@@ -35,9 +35,24 @@ export function Profile({ role }) {
 
 export const Footer = () => (
   <footer>
-    <strong>Smart Attendance System</strong>
-    <span>Fingerprint scanning is simulated. No biometric data is read.</span>
-    <a href="https://github.com/Divyansh59469/smart-attendance-system" target="_blank" rel="noreferrer">Source code on GitHub</a>
-    <span>© {new Date().getFullYear()} Divyansh Kumar Divya</span>
+    <div className="foot-grid">
+      <div>
+        <strong>Smart Attendance</strong>
+        <p>Attendance, leave and payroll in one place.</p>
+      </div>
+      <div>
+        <h4>Features</h4>
+        <p>Check-in and check-out<br />Leave approvals<br />Payroll reports</p>
+      </div>
+      <div>
+        <h4>Built with</h4>
+        <ul>{['React', 'Spring Boot', 'PostgreSQL', 'Docker'].map((t) => <li key={t}>{t}</li>)}</ul>
+        <a href="https://github.com/Divyansh59469/smart-attendance-system" target="_blank" rel="noreferrer">View source on GitHub</a>
+      </div>
+    </div>
+    <div className="foot-end">
+      <span>© {new Date().getFullYear()} Divyansh Kumar Divya</span>
+      <span>Fingerprint scanning is simulated. No biometric data is read.</span>
+    </div>
   </footer>
 )
